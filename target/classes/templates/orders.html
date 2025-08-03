@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <title>Orders | Farmora</title>
+    <style>
+        :root {
+            --primary-color: #F5E6D3;    /* Vintage cream background */
+            --secondary-color: #2C1810;  /* Deep brown for text */
+            --accent-color: #A45D5D;     /* Rustic red accent */
+            --white: #EAD7C7;            /* Light beige for sections */
+            --text-color: #4A3728;       /* Warm brown for body text */
+            --border-color: #8B7355;     /* Earthy brown for borders */
+            --highlight-color: #D4A373;  /* Warm tan for highlights */
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Roboto Slab', serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .navbar {
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 10px rgba(44, 24, 16, 0.2);
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--secondary-color) !important;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .container-fluid {
+            padding: 2rem;
+        }
+
+        .order-card {
+            background-color: var(--white);
+            box-shadow: 3px 3px 0 var(--border-color);
+            margin-bottom: 30px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            padding: 1.5rem;
+        }
+
+        .order-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--border-color);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .order-id {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+
+        .customer-info {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .order-items {
+            margin: 1rem 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-custom {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: 2px solid var(--border-color);
+            padding: 10px 25px;
+            border-radius: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 3px 3px 0 var(--border-color);
+            margin: 10px;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--border-color);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .customer-details {
+            font-family: 'Roboto Slab', serif;
+            color: var(--text-color);
+        }
+
+        .customer-details i {
+            color: var(--accent-color);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img th:src="@{/images/logo.png}" alt="Logo" style="height: 40px; margin-right: 10px;">
+            Farmora
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto"></ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/admin}" href="adminHome.html"><i class="fas fa-home"></i> Admin Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}" href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row mt-3 mb-3">
+        <div class="col-md-12">
+            <a th:href="@{/admin/orders/complete}" class="btn btn-custom">
+                <i class="fas fa-check-circle"></i> View Completed Orders
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6" th:each="order : ${orders}">
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-id">Order #<span th:text="${order.id}"></span></span>
+                    <span class="customer-info" th:text="${order.firstName + ' ' + order.lastName}"></span>
+                </div>
+                
+                <div class="order-items">
+                    <div class="order-item" th:each="item : ${order.orderItems}">
+                        <span th:text="${item.productName}"></span>
+                        <span>x<span th:text="${item.quantity}"></span></span>
+                    </div>
+                </div>
+
+                <div class="customer-details">
+                    <p><i class="fas fa-map-marker-alt"></i> <span th:text="${order.addressLine1 + ', ' + order.city + ', ' + order.postcode}"></span></p>
+                    <p><i class="fas fa-phone"></i> <span th:text="${order.phone}"></span></p>
+                    <p><i class="fas fa-money-bill-wave"></i> Total: ₹<span th:text="${order.amount}"></span></p>
+                </div>
+
+                <div class="action-buttons">
+                    <form th:action="@{/admin/orders/mark-completed/{id}(id=${order.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-custom" onclick="return confirm('Are you sure you want to mark this order as completed?');">
+                            <i class="fas fa-check"></i> Mark as Done
+                        </button>
+                    </form>
+
+                    <form th:action="@{/admin/orders/delete/{id}(id=${order.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-custom"><i class="fas fa-trash"></i> Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+</body>
+</html>
